@@ -153,7 +153,9 @@ class OnnxProcessor {
 
     private static <E> List<E> toList(Iterator<E> iterator) {
         List<E> list = new ArrayList<>();
-        iterator.forEachRemaining(list::add);
+        while (iterator.hasNext()) {
+            list.add(iterator.next());
+        }
         return list;
     }
 }

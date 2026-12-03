@@ -73,6 +73,12 @@ public class SharpenConfigMapping implements MappingConfiguration {
 
         configurator.mapMethod("org.junit.jupiter.api.Assertions.assertInstanceOf",
                 "NUnit.Framework.Assert.IsInstanceOf");
+        // The expected class is already emitted as the generic argument of IsInstanceOf<T>.
+        configurator.mapMethodParametersOrder(
+                "org.junit.jupiter.api.Assertions.assertInstanceOf(java.lang.Class,java.lang.Object)", "2");
+        configurator.mapMethodParametersOrder(
+                "org.junit.jupiter.api.Assertions.assertInstanceOf(java.lang.Class,java.lang.Object,java.lang.String)",
+                "2,3");
 
         configurator.mapType("java.awt.Color", "IronSoftware.Drawing.Color");
         configurator.mapField("java.awt.Color.BLACK", "IronSoftware.Drawing.Color.Black");
